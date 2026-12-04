@@ -1,0 +1,5 @@
+Processed 1 file, 31 regular extents (31 refs), 0 inline.
+Type       Perc     Disk Usage   Uncompressed Referenced  
+TOTAL        3%     126976       4001792      4001792     
+zstd         3%     126976       4001792      4001792     
+1

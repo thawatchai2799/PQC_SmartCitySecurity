@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# check_embedded.sh - scripts/night_run.sh, scripts/blockcut_run.sh, scripts/tls_run.sh and scripts/revision_run.sh carry their own copies of the
+# check_embedded.sh - scripts/night_run.sh, scripts/blockcut_run.sh, scripts/tls_run.sh, scripts/revision_run.sh and
+# scripts/revision2_run.sh carry their own copies of the
 # benchmark client and tools (so that one file is enough on the test machine). This check fails if an
 # embedded copy and the file in the repository differ.
 set -euo pipefail
@@ -27,6 +28,14 @@ check scripts/revision_run.sh TLSHELLO_EOF_R1 tools/tlshello.py
 check scripts/revision_run.sh BLOCKCOMP_EOF_R1 tools/blockcomp.py
 check scripts/revision_run.sh DECODE_EOF_R1 tools/decode_blockfile.py
 check scripts/revision_run.sh SUMMARIZE_EOF_R1 tools/summarize_revision.py
+check scripts/revision2_run.sh BENCH_NIGHT_MJS_EOF_R2 bench/bench_night.mjs
+check scripts/revision2_run.sh BENCH_MULTI_MJS_EOF_R2 revision2/bench_multi.mjs
+check scripts/revision2_run.sh NEGCTL_MJS_EOF_R2 revision2/negctl.mjs
+check scripts/revision2_run.sh KEMPROBE_MJS_EOF_R2 revision2/kemprobe.mjs
+check scripts/revision2_run.sh BLOCKCOMP_PY_EOF_R2 revision2/blockcomp.py
+check scripts/revision2_run.sh ZSTDTIME_MJS_EOF_R2 revision2/zstdtime.mjs
+check scripts/revision2_run.sh SUMMARIZE2_PY_EOF_R2 revision2/summarize2.py
+check scripts/revision2_run.sh APPEND_SYNC_PY_EOF_R2 revision2/append_sync.py
 rm -rf "$tmp"
 [ $rc = 0 ] && echo "embedded copies match"
 exit $rc

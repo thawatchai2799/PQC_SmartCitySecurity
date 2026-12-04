@@ -1,0 +1,274 @@
+[2026-12-04 20:48:17] revision2 run (full) start; out=/home/user1/pqc/results/revision2_full_20261204_204817; hours=7
+[2026-12-04 20:48:17] plan: M conds='ecdsa mldsa44 mldsa65 mldsa87 hybrid44' n=2000 identities=50 | W conds='ecdsa mldsa87' reps=3 n=2000 delay=10ms rate=10mbit | L 'mldsa44:100000 ecdsa:600000' chunk=10000 | DL=<DL>
+[2026-12-04 20:48:17] check OK    peer on PATH
+[2026-12-04 20:48:17] check OK    configtxgen on PATH
+[2026-12-04 20:48:17] check OK    fabric-ca-client on PATH
+[2026-12-04 20:48:17] check OK    node on PATH
+[2026-12-04 20:48:17] check OK    python3 on PATH
+[2026-12-04 20:48:17] check OK    openssl on PATH
+[2026-12-04 20:48:17] check OK    docker on PATH
+[2026-12-04 20:48:17] check OK    git on PATH
+[2026-12-04 20:48:17] check OK    shuf on PATH
+[2026-12-04 20:48:17] check OK    awk on PATH
+[2026-12-04 20:48:17] check OK    sha256sum on PATH
+[2026-12-04 20:48:17] check OK    zstd on PATH
+[2026-12-04 20:48:17] check OK    timeout on PATH
+[2026-12-04 20:48:17] check OK    fabric-gateway 1.12.0 installed in /home/user1/pqc/cityanchor/bench
+[2026-12-04 20:48:17] check OK    embedded benchmark client is the one of the paper's runs (sha256 1431ee5fd622)
+[2026-12-04 20:48:17] check OK    Node v24.16.0 supports ML-DSA
+[2026-12-04 20:48:17] check OK    client tools parse
+[2026-12-04 20:48:17] check OK    negative-control tool self-test (T5 under ML-DSA-87 included)
+[2026-12-04 20:48:17] check OK    python tools parse
+[2026-12-04 20:48:18] check OK    key-exchange probe: self-test (client can offer): X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=yes MLKEM1024=yes
+[2026-12-04 20:48:18] check OK    test network at /home/user1/pqc/fabric-samples/test-network
+[2026-12-04 20:48:18] check OK    registerEnroll.sh registers client identities (the extra identities use the same commands)
+[2026-12-04 20:48:18] check OK    orderer defaults in configtx.yaml (BatchTimeout 2s, PreferredMaxBytes 512 KB)
+[2026-12-04 20:48:18] check OK    MaxMessageCount 10
+[2026-12-04 20:48:18] check OK    CA files and channel capability at their defaults
+[2026-12-04 20:48:18] check OK    no other Fabric network holds the container names
+[2026-12-04 20:48:18] check OK    free disk 983 GB
+[2026-12-04 20:48:18] check OK    helper image nicolaka/netshoot:v0.13 (a20c2531bf35)
+[2026-12-04 20:48:20] check OK    netem with prio and u32 filters (node-to-node traffic only)
+[2026-12-04 20:48:21] check OK    btrfs with compress=zstd:3 can be mounted in a privileged container (6.6.87.2-microsoft-standard-WSL2)
+[2026-12-04 20:48:21] check OK    memory and I/O counters readable
+ test-network/addOrg3/compose/compose-ca-org3.yaml            |  2 +-
+ test-network/addOrg3/compose/compose-org3.yaml               |  2 +-
+ test-network/addOrg3/compose/docker/docker-compose-org3.yaml |  2 +-
+ .../addOrg3/compose/podman/podman-compose-ca-org3.yaml       |  2 +-
+ test-network/addOrg3/compose/podman/podman-compose-org3.yaml |  2 +-
+ test-network/compose/compose-bft-test-net.yaml               | 12 ++++++------
+ test-network/compose/compose-ca.yaml                         |  6 +++---
+ test-network/compose/compose-test-net.yaml                   |  6 +++---
+ test-network/compose/docker/docker-compose-bft-test-net.yaml |  4 ++--
+ test-network/compose/docker/docker-compose-test-net.yaml     |  4 ++--
+ test-network/configtx/configtx.yaml                          |  4 +---
+ test-network/network.sh                                      |  4 ++--
+ 12 files changed, 24 insertions(+), 26 deletions(-)
+[2026-12-04 20:48:22] preflight: 0 failed, 0 warnings
+[2026-12-04 20:48:22] progress 0% (0/81 units: networks of M and W, chunks of L) | elapsed 0h 00m | remaining ~3h 15m | expected finish 00:03 (05/12) | now: start (5 networks in phase M, 6 networks in phase W, 70 chunks in phase L)
+[2026-12-04 20:48:22] progress 0% (0/81 units: networks of M and W, chunks of L) | elapsed 0h 00m | remaining ~3h 15m | expected finish 00:03 (05/12) | now: M ecdsa
+[2026-12-04 20:49:43] M ecdsa one identity: 2000,0,175.44,113.5,229.0
+[2026-12-04 20:49:54] M ecdsa: 50 client identities enrolled in 11 s (cuser1:             Public Key Algorithm: id-ecPublicKey)
+[2026-12-04 20:50:13] M ecdsa 50 identities: 2000,0,123.43,130.7,315.0 | identities used 50 of 50, 40-40 tx each
+[2026-12-04 20:50:24] M ecdsa: compression one identity: raw/tx 5463.6, zstd3 -86.6%, zstd3+certs -90.8%, trained -91.5%, 128KiB extents -87.5%, cert dictionary 3896 B, cert occurrences 8210 | many identities: raw/tx 5470.4, zstd3 -82.9%, zstd3+certs -90.7%, trained -91.5%, 128KiB extents -84.4%, cert dictionary 52141 B, cert occurrences 8201 | 
+[2026-12-04 20:50:28] M ecdsa: btrfs == copy compress=zstd:3 TOTAL 36% 8015872 21958656 21958656  == copy compress-force=zstd:3 TOTAL 14% 3088384 21958656 21958656  == append compress=zstd:3 TOTAL 17% 4141056 23625728 21958656  == append compress-force=zstd:3 TOTAL 17% 4141056 23625728 21958656  
+[2026-12-04 20:50:30] K self-test (client can offer): X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=yes MLKEM1024=yes;peer0org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;peer0org2: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer_admin: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;ca_org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;
+[2026-12-04 20:50:30] M ecdsa: done in 128 s
+[2026-12-04 20:50:50] progress 1% (1/81 units: networks of M and W, chunks of L) | elapsed 0h 02m | remaining ~2h 34m | expected finish 23:25 (04/12) | now: finished M ecdsa
+[2026-12-04 20:50:50] progress 1% (1/81 units: networks of M and W, chunks of L) | elapsed 0h 02m | remaining ~2h 34m | expected finish 23:25 (04/12) | now: M mldsa44
+[2026-12-04 20:52:29] M mldsa44 one identity: 2000,0,125.24,159.0,302.5
+[2026-12-04 20:52:40] M mldsa44: 50 client identities enrolled in 11 s (cuser1:             Public Key Algorithm: 2.16.840.1.101.3.4.3.17)
+[2026-12-04 20:53:03] M mldsa44 50 identities: 2000,0,106.81,156.3,308.6 | identities used 50 of 50, 40-40 tx each
+[2026-12-04 20:53:36] M mldsa44: compression one identity: raw/tx 32728.0, zstd3 -69.7%, zstd3+certs -76.1%, trained -75.5%, 128KiB extents -60.9%, cert dictionary 23374 B, cert occurrences 8210 | many identities: raw/tx 32732.1, zstd3 -57.5%, zstd3+certs -76.1%, trained -65.4%, 128KiB extents -50.1%, cert dictionary 310286 B, cert occurrences 8201 | 
+[2026-12-04 20:53:43] M mldsa44: btrfs == copy compress=zstd:3 TOTAL 99% 131166208 131465216 131465216  == copy compress-force=zstd:3 TOTAL 44% 58421248 131465216 131465216  == append compress=zstd:3 TOTAL 99% 132825088 133124096 131465216  == append compress-force=zstd:3 TOTAL 47% 63401984 133124096 131465216  
+[2026-12-04 20:53:45] K self-test (client can offer): X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=yes MLKEM1024=yes;peer0org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;peer0org2: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer_admin: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;ca_org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;
+[2026-12-04 20:53:45] M mldsa44: done in 175 s
+[2026-12-04 20:54:05] progress 2% (2/81 units: networks of M and W, chunks of L) | elapsed 0h 05m | remaining ~2h 33m | expected finish 23:27 (04/12) | now: finished M mldsa44
+[2026-12-04 20:54:05] progress 2% (2/81 units: networks of M and W, chunks of L) | elapsed 0h 05m | remaining ~2h 33m | expected finish 23:27 (04/12) | now: M mldsa65
+[2026-12-04 20:55:46] M mldsa65 one identity: 2000,0,110.23,180.9,304.1
+[2026-12-04 20:55:57] M mldsa65: 50 client identities enrolled in 11 s (cuser1:             Public Key Algorithm: 2.16.840.1.101.3.4.3.18)
+[2026-12-04 20:56:22] M mldsa65 50 identities: 2000,0,91.24,187.7,371.1 | identities used 50 of 50, 40-40 tx each
+[2026-12-04 20:57:05] M mldsa65: compression one identity: raw/tx 43970.5, zstd3 -69.6%, zstd3+certs -75.9%, trained -74.8%, 128KiB extents -56.7%, cert dictionary 31656 B, cert occurrences 8210 | many identities: raw/tx 43983.7, zstd3 -56.8%, zstd3+certs -76.0%, trained -63.4%, 128KiB extents -46.3%, cert dictionary 420101 B, cert occurrences 8201 | 
+[2026-12-04 20:57:17] M mldsa65: btrfs == copy compress=zstd:3 TOTAL 99% 176238592 176640000 176640000  == copy compress-force=zstd:3 TOTAL 48% 85475328 176640000 176640000  == append compress=zstd:3 TOTAL 99% 177967104 178298880 176640000  == append compress-force=zstd:3 TOTAL 51% 91144192 178298880 176640000  
+[2026-12-04 20:57:20] K self-test (client can offer): X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=yes MLKEM1024=yes;peer0org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;peer0org2: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer_admin: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;ca_org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;
+[2026-12-04 20:57:20] M mldsa65: done in 195 s
+[2026-12-04 20:57:40] progress 3% (3/81 units: networks of M and W, chunks of L) | elapsed 0h 09m | remaining ~2h 31m | expected finish 23:28 (04/12) | now: finished M mldsa65
+[2026-12-04 20:57:40] progress 3% (3/81 units: networks of M and W, chunks of L) | elapsed 0h 09m | remaining ~2h 31m | expected finish 23:28 (04/12) | now: M mldsa87
+[2026-12-04 20:59:31] M mldsa87 one identity: 2000,0,69.78,224.4,728.3
+[2026-12-04 20:59:44] M mldsa87: 50 client identities enrolled in 13 s (cuser1:             Public Key Algorithm: 2.16.840.1.101.3.4.3.19)
+[2026-12-04 21:00:12] M mldsa87 50 identities: 2000,0,81.60,212.1,395.8 | identities used 50 of 50, 40-40 tx each
+[2026-12-04 21:01:09] M mldsa87: compression one identity: raw/tx 59154.8, zstd3 -67.7%, zstd3+certs -75.1%, trained -74.7%, 128KiB extents -49.8%, cert dictionary 42260 B, cert occurrences 8239 | many identities: raw/tx 59151.0, zstd3 -56.0%, zstd3+certs -75.1%, trained -61.9%, 128KiB extents -41.4%, cert dictionary 560488 B, cert occurrences 8229 | 
+[2026-12-04 21:01:17] M mldsa87: btrfs == copy compress=zstd:3 TOTAL 99% 237191168 237592576 237592576  == copy compress-force=zstd:3 TOTAL 54% 129110016 237592576 237592576  == append compress=zstd:3 TOTAL 99% 239136768 239480832 237592576  == append compress-force=zstd:3 TOTAL 53% 129298432 239464448 237592576  
+[2026-12-04 21:01:19] K self-test (client can offer): X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=yes MLKEM1024=yes;peer0org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;peer0org2: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer_admin: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;ca_org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;
+[2026-12-04 21:01:32] M mldsa87: negative controls 8/8 as expected | T0:VALID T1:submit T2:endorse T3:ENDORSEMENT_POLICY_FAILURE T4:ENDORSEMENT_POLICY_FAILURE T5:ENDORSEMENT_POLICY_FAILURE(3309 B for 4627 B) T5b:ENDORSEMENT_POLICY_FAILURE(2420 B for 4627 B) T0b:VALID
+[2026-12-04 21:01:32] M mldsa87: done in 232 s
+[2026-12-04 21:01:52] progress 4% (4/81 units: networks of M and W, chunks of L) | elapsed 0h 13m | remaining ~2h 28m | expected finish 23:30 (04/12) | now: finished M mldsa87
+[2026-12-04 21:01:52] progress 4% (4/81 units: networks of M and W, chunks of L) | elapsed 0h 13m | remaining ~2h 28m | expected finish 23:30 (04/12) | now: M hybrid44
+[2026-12-04 21:03:35] M hybrid44 one identity: 2000,0,107.73,185.1,454.9
+[2026-12-04 21:03:46] M hybrid44: 50 client identities enrolled in 11 s (cuser1:             Public Key Algorithm: id-ecPublicKey)
+[2026-12-04 21:04:10] M hybrid44 50 identities: 2000,0,97.43,174.6,286.5 | identities used 50 of 50, 40-40 tx each
+[2026-12-04 21:04:45] M hybrid44: compression one identity: raw/tx 33910.1, zstd3 -70.5%, zstd3+certs -77.0%, trained -76.6%, 128KiB extents -61.0%, cert dictionary 24528 B, cert occurrences 8210 | many identities: raw/tx 33914.2, zstd3 -58.1%, zstd3+certs -77.0%, trained -65.9%, 128KiB extents -51.1%, cert dictionary 325552 B, cert occurrences 8201 | 
+[2026-12-04 21:04:50] M hybrid44: btrfs == copy compress=zstd:3 TOTAL 99% 135909376 136216576 136216576  == copy compress-force=zstd:3 TOTAL 43% 59756544 136216576 136216576  == append compress=zstd:3 TOTAL 99% 137568256 137875456 136216576  == append compress-force=zstd:3 TOTAL 45% 63250432 137875456 136216576  
+[2026-12-04 21:04:52] K self-test (client can offer): X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=yes MLKEM1024=yes;peer0org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;peer0org2: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;orderer_admin: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;ca_org1: X25519=yes P-256=yes P-384=yes X25519MLKEM768=yes SecP256r1MLKEM768=yes SecP384r1MLKEM1024=yes MLKEM768=no MLKEM1024=no;
+[2026-12-04 21:04:52] M hybrid44: done in 180 s
+[2026-12-04 21:05:12] progress 6% (5/81 units: networks of M and W, chunks of L) | elapsed 0h 16m | remaining ~2h 25m | expected finish 23:30 (04/12) | now: finished M hybrid44
+[2026-12-04 21:05:12] === W repetition 1 order: ecdsa mldsa87
+[2026-12-04 21:05:12] progress 6% (5/81 units: networks of M and W, chunks of L) | elapsed 0h 16m | remaining ~2h 25m | expected finish 23:30 (04/12) | now: W ecdsa rep 1
+[2026-12-04 21:07:07] W ecdsa rep1 wan10: 2000,0,76.49,260.4,412.6 | rtt orderer 20.773 ms, peer 20.729 ms, chaincode 0.180 ms
+[2026-12-04 21:07:32] W ecdsa rep1 none: 2000,0,166.87,119.1,238.9 | rtt orderer 0.064 ms, peer 0.066 ms, chaincode 0.087 ms
+[2026-12-04 21:07:38] W ecdsa rep1: done in 146 s (2/2 benchmarks)
+[2026-12-04 21:07:58] progress 7% (6/81 units: networks of M and W, chunks of L) | elapsed 0h 19m | remaining ~1h 50m | expected finish 22:58 (04/12) | now: finished W ecdsa rep 1
+[2026-12-04 21:07:58] progress 7% (6/81 units: networks of M and W, chunks of L) | elapsed 0h 19m | remaining ~1h 50m | expected finish 22:58 (04/12) | now: W mldsa87 rep 1
+[2026-12-04 21:09:52] W mldsa87 rep1 none: 2000,0,69.96,211.6,421.6 | rtt orderer 0.090 ms, peer 0.088 ms, chaincode 0.084 ms
+[2026-12-04 21:14:12] W mldsa87 rep1 wan10: 2000,0,8.15,2391.1,3409.5 | rtt orderer 20.617 ms, peer 20.608 ms, chaincode 0.075 ms
+[2026-12-04 21:14:18] W mldsa87 rep1: done in 380 s (2/2 benchmarks)
+[2026-12-04 21:14:38] progress 8% (7/81 units: networks of M and W, chunks of L) | elapsed 0h 26m | remaining ~1h 55m | expected finish 23:10 (04/12) | now: finished W mldsa87 rep 1
+[2026-12-04 21:14:38] === W repetition 2 order: mldsa87 ecdsa
+[2026-12-04 21:14:38] progress 8% (7/81 units: networks of M and W, chunks of L) | elapsed 0h 26m | remaining ~1h 55m | expected finish 23:10 (04/12) | now: W mldsa87 rep 2
+[2026-12-04 21:19:23] W mldsa87 rep2 wan10: 2000,0,10.08,1911.6,2753.3 | rtt orderer 20.935 ms, peer 20.918 ms, chaincode 0.082 ms
+[2026-12-04 21:20:02] W mldsa87 rep2 none: 2000,0,75.18,195.5,335.7 | rtt orderer 0.076 ms, peer 0.078 ms, chaincode 0.085 ms
+[2026-12-04 21:20:08] W mldsa87 rep2: done in 330 s (2/2 benchmarks)
+[2026-12-04 21:20:28] progress 9% (8/81 units: networks of M and W, chunks of L) | elapsed 0h 32m | remaining ~1h 52m | expected finish 23:12 (04/12) | now: finished W mldsa87 rep 2
+[2026-12-04 21:20:28] progress 9% (8/81 units: networks of M and W, chunks of L) | elapsed 0h 32m | remaining ~1h 52m | expected finish 23:12 (04/12) | now: W ecdsa rep 2
+[2026-12-04 21:22:04] W ecdsa rep2 none: 2000,0,175.19,113.4,207.6 | rtt orderer 0.101 ms, peer 0.099 ms, chaincode 0.105 ms
+[2026-12-04 21:22:40] W ecdsa rep2 wan10: 2000,0,86.96,229.0,291.0 | rtt orderer 20.620 ms, peer 20.543 ms, chaincode 0.131 ms
+[2026-12-04 21:22:47] W ecdsa rep2: done in 139 s (2/2 benchmarks)
+[2026-12-04 21:23:07] progress 11% (9/81 units: networks of M and W, chunks of L) | elapsed 0h 34m | remaining ~1h 45m | expected finish 23:09 (04/12) | now: finished W ecdsa rep 2
+[2026-12-04 21:23:07] === W repetition 3 order: mldsa87 ecdsa
+[2026-12-04 21:23:07] progress 11% (9/81 units: networks of M and W, chunks of L) | elapsed 0h 34m | remaining ~1h 45m | expected finish 23:09 (04/12) | now: W mldsa87 rep 3
+[2026-12-04 21:27:59] W mldsa87 rep3 wan10: 2000,0,9.64,2020.8,2498.1 | rtt orderer 20.685 ms, peer 20.671 ms, chaincode 0.098 ms
+[2026-12-04 21:28:39] W mldsa87 rep3 none: 2000,0,74.87,202.3,538.2 | rtt orderer 0.080 ms, peer 0.099 ms, chaincode 0.080 ms
+[2026-12-04 21:28:45] W mldsa87 rep3: done in 338 s (2/2 benchmarks)
+[2026-12-04 21:29:05] progress 12% (10/81 units: networks of M and W, chunks of L) | elapsed 0h 40m | remaining ~1h 41m | expected finish 23:10 (04/12) | now: finished W mldsa87 rep 3
+[2026-12-04 21:29:05] progress 12% (10/81 units: networks of M and W, chunks of L) | elapsed 0h 40m | remaining ~1h 41m | expected finish 23:10 (04/12) | now: W ecdsa rep 3
+[2026-12-04 21:30:40] W ecdsa rep3 none: 2000,0,192.82,103.2,202.3 | rtt orderer 0.078 ms, peer 0.099 ms, chaincode 0.090 ms
+[2026-12-04 21:31:17] W ecdsa rep3 wan10: 2000,0,85.37,233.0,277.1 | rtt orderer 20.536 ms, peer 20.540 ms, chaincode 0.081 ms
+[2026-12-04 21:31:23] W ecdsa rep3: done in 138 s (2/2 benchmarks)
+[2026-12-04 21:31:43] progress 13% (11/81 units: networks of M and W, chunks of L) | elapsed 0h 43m | remaining ~1h 37m | expected finish 23:08 (04/12) | now: finished W ecdsa rep 3
+[2026-12-04 21:31:43] progress 13% (11/81 units: networks of M and W, chunks of L) | elapsed 0h 43m | remaining ~1h 37m | expected finish 23:08 (04/12) | now: L mldsa44 to 100000 alerts
+[2026-12-04 21:34:13] L mldsa44 chunk 1/10: 10000,0,168.63,267.0 | alerts 10001 | host-wide ledger 1.19 GB | page cache 2.83 GB, available 6.13 GB
+[2026-12-04 21:34:13] progress 14% (12/81 units: networks of M and W, chunks of L) | elapsed 0h 45m | remaining ~1h 31m | expected finish 23:05 (04/12) | now: L mldsa44 chunk 1/10 done
+[2026-12-04 21:35:19] L mldsa44 chunk 2/10: 10000,0,181.88,273.5 | alerts 20001 | host-wide ledger 2.18 GB | page cache 3.78 GB, available 6.10 GB
+[2026-12-04 21:35:19] progress 16% (13/81 units: networks of M and W, chunks of L) | elapsed 0h 47m | remaining ~1h 26m | expected finish 23:01 (04/12) | now: L mldsa44 chunk 2/10 done
+[2026-12-04 21:36:30] L mldsa44 chunk 3/10: 10000,0,168.26,277.1 | alerts 30001 | host-wide ledger 3.17 GB | page cache 4.74 GB, available 6.08 GB
+[2026-12-04 21:36:30] progress 17% (14/81 units: networks of M and W, chunks of L) | elapsed 0h 48m | remaining ~1h 26m | expected finish 23:03 (04/12) | now: L mldsa44 chunk 3/10 done
+[2026-12-04 21:37:43] L mldsa44 chunk 4/10: 10000,0,160.88,281.3 | alerts 40001 | host-wide ledger 4.15 GB | page cache 4.99 GB, available 6.05 GB
+[2026-12-04 21:37:43] progress 18% (15/81 units: networks of M and W, chunks of L) | elapsed 0h 49m | remaining ~1h 26m | expected finish 23:04 (04/12) | now: L mldsa44 chunk 4/10 done
+[2026-12-04 21:39:03] L mldsa44 chunk 5/10: 10000,0,145.34,303.9 | alerts 50001 | host-wide ledger 5.14 GB | page cache 4.97 GB, available 6.06 GB
+[2026-12-04 21:39:03] progress 19% (16/81 units: networks of M and W, chunks of L) | elapsed 0h 50m | remaining ~1h 27m | expected finish 23:06 (04/12) | now: L mldsa44 chunk 5/10 done
+[2026-12-04 21:40:25] L mldsa44 chunk 6/10: 10000,0,141.39,334.3 | alerts 60001 | host-wide ledger 6.13 GB | page cache 4.93 GB, available 6.04 GB
+[2026-12-04 21:40:25] progress 20% (17/81 units: networks of M and W, chunks of L) | elapsed 0h 52m | remaining ~1h 27m | expected finish 23:07 (04/12) | now: L mldsa44 chunk 6/10 done
+[2026-12-04 21:41:45] L mldsa44 chunk 7/10: 10000,0,145.47,324.2 | alerts 70001 | host-wide ledger 7.05 GB | page cache 4.91 GB, available 6.04 GB
+[2026-12-04 21:41:45] progress 22% (18/81 units: networks of M and W, chunks of L) | elapsed 0h 53m | remaining ~1h 27m | expected finish 23:08 (04/12) | now: L mldsa44 chunk 7/10 done
+[2026-12-04 21:42:56] L mldsa44 chunk 8/10: 10000,0,167.76,278.4 | alerts 80001 | host-wide ledger 8.11 GB | page cache 4.93 GB, available 6.03 GB
+[2026-12-04 21:42:56] progress 23% (19/81 units: networks of M and W, chunks of L) | elapsed 0h 54m | remaining ~1h 25m | expected finish 23:08 (04/12) | now: L mldsa44 chunk 8/10 done
+[2026-12-04 21:44:07] L mldsa44 chunk 9/10: 10000,0,165.93,281.4 | alerts 90001 | host-wide ledger 9.09 GB | page cache 4.94 GB, available 6.05 GB
+[2026-12-04 21:44:07] progress 24% (20/81 units: networks of M and W, chunks of L) | elapsed 0h 55m | remaining ~1h 23m | expected finish 23:07 (04/12) | now: L mldsa44 chunk 9/10 done
+[2026-12-04 21:45:23] L mldsa44 chunk 10/10: 10000,0,155.48,301.8 | alerts 100001 | host-wide ledger 10.08 GB | page cache 4.97 GB, available 6.03 GB
+[2026-12-04 21:45:23] progress 25% (21/81 units: networks of M and W, chunks of L) | elapsed 0h 57m | remaining ~1h 23m | expected finish 23:08 (04/12) | now: L mldsa44 chunk 10/10 done
+[2026-12-04 21:45:23] L mldsa44: done in 820 s (10/10 chunks)
+[2026-12-04 21:45:43] progress 25% (21/81 units: networks of M and W, chunks of L) | elapsed 0h 57m | remaining ~1h 19m | expected finish 23:05 (04/12) | now: L ecdsa to 600000 alerts
+[2026-12-04 21:48:03] L ecdsa chunk 1/60: 10000,0,209.97,208.8 | alerts 10001 | host-wide ledger 0.30 GB | page cache 1.41 GB, available 6.17 GB
+[2026-12-04 21:48:03] progress 27% (22/81 units: networks of M and W, chunks of L) | elapsed 0h 59m | remaining ~1h 16m | expected finish 23:04 (04/12) | now: L ecdsa chunk 1/60 done
+[2026-12-04 21:49:01] L ecdsa chunk 2/60: 10000,0,215.28,202.7 | alerts 20001 | host-wide ledger 0.54 GB | page cache 1.68 GB, available 6.14 GB
+[2026-12-04 21:49:01] progress 28% (23/81 units: networks of M and W, chunks of L) | elapsed 1h 00m | remaining ~1h 14m | expected finish 23:03 (04/12) | now: L ecdsa chunk 2/60 done
+[2026-12-04 21:49:57] L ecdsa chunk 3/60: 10000,0,221.40,206.4 | alerts 30001 | host-wide ledger 0.71 GB | page cache 1.87 GB, available 6.11 GB
+[2026-12-04 21:49:57] progress 29% (24/81 units: networks of M and W, chunks of L) | elapsed 1h 01m | remaining ~1h 12m | expected finish 23:01 (04/12) | now: L ecdsa chunk 3/60 done
+[2026-12-04 21:50:54] L ecdsa chunk 4/60: 10000,0,222.89,205.0 | alerts 40001 | host-wide ledger 0.88 GB | page cache 2.06 GB, available 6.08 GB
+[2026-12-04 21:50:54] progress 30% (25/81 units: networks of M and W, chunks of L) | elapsed 1h 02m | remaining ~1h 09m | expected finish 23:00 (04/12) | now: L ecdsa chunk 4/60 done
+[2026-12-04 21:51:57] L ecdsa chunk 5/60: 10000,0,192.60,209.4 | alerts 50001 | host-wide ledger 1.05 GB | page cache 2.24 GB, available 6.07 GB
+[2026-12-04 21:51:57] progress 32% (26/81 units: networks of M and W, chunks of L) | elapsed 1h 03m | remaining ~1h 07m | expected finish 22:59 (04/12) | now: L ecdsa chunk 5/60 done
+[2026-12-04 21:52:53] L ecdsa chunk 6/60: 10000,0,220.60,207.4 | alerts 60001 | host-wide ledger 1.22 GB | page cache 2.43 GB, available 6.04 GB
+[2026-12-04 21:52:53] progress 33% (27/81 units: networks of M and W, chunks of L) | elapsed 1h 04m | remaining ~1h 06m | expected finish 22:59 (04/12) | now: L ecdsa chunk 6/60 done
+[2026-12-04 21:53:49] L ecdsa chunk 7/60: 10000,0,223.46,204.3 | alerts 70001 | host-wide ledger 1.39 GB | page cache 2.67 GB, available 6.08 GB
+[2026-12-04 21:53:49] progress 34% (28/81 units: networks of M and W, chunks of L) | elapsed 1h 05m | remaining ~1h 04m | expected finish 22:58 (04/12) | now: L ecdsa chunk 7/60 done
+[2026-12-04 21:54:49] L ecdsa chunk 8/60: 10000,0,206.17,202.6 | alerts 80001 | host-wide ledger 1.56 GB | page cache 2.86 GB, available 6.07 GB
+[2026-12-04 21:54:49] progress 35% (29/81 units: networks of M and W, chunks of L) | elapsed 1h 06m | remaining ~1h 02m | expected finish 22:57 (04/12) | now: L ecdsa chunk 8/60 done
+[2026-12-04 21:55:45] L ecdsa chunk 9/60: 10000,0,224.62,203.1 | alerts 90001 | host-wide ledger 1.73 GB | page cache 3.05 GB, available 6.07 GB
+[2026-12-04 21:55:45] progress 37% (30/81 units: networks of M and W, chunks of L) | elapsed 1h 07m | remaining ~1h 01m | expected finish 22:57 (04/12) | now: L ecdsa chunk 9/60 done
+[2026-12-04 21:56:41] L ecdsa chunk 10/60: 10000,0,222.97,204.8 | alerts 100001 | host-wide ledger 1.90 GB | page cache 3.23 GB, available 6.06 GB
+[2026-12-04 21:56:41] progress 38% (31/81 units: networks of M and W, chunks of L) | elapsed 1h 08m | remaining ~0h 59m | expected finish 22:56 (04/12) | now: L ecdsa chunk 10/60 done
+[2026-12-04 21:57:39] L ecdsa chunk 11/60: 10000,0,215.26,202.3 | alerts 110001 | host-wide ledger 2.07 GB | page cache 3.42 GB, available 6.04 GB
+[2026-12-04 21:57:39] progress 39% (32/81 units: networks of M and W, chunks of L) | elapsed 1h 09m | remaining ~0h 58m | expected finish 22:56 (04/12) | now: L ecdsa chunk 11/60 done
+[2026-12-04 21:58:37] L ecdsa chunk 12/60: 10000,0,209.93,208.6 | alerts 120001 | host-wide ledger 2.24 GB | page cache 3.61 GB, available 6.07 GB
+[2026-12-04 21:58:37] progress 40% (33/81 units: networks of M and W, chunks of L) | elapsed 1h 10m | remaining ~0h 57m | expected finish 22:56 (04/12) | now: L ecdsa chunk 12/60 done
+[2026-12-04 21:59:35] L ecdsa chunk 13/60: 10000,0,214.13,203.7 | alerts 130001 | host-wide ledger 2.41 GB | page cache 3.85 GB, available 6.05 GB
+[2026-12-04 21:59:35] progress 41% (34/81 units: networks of M and W, chunks of L) | elapsed 1h 11m | remaining ~0h 55m | expected finish 22:55 (04/12) | now: L ecdsa chunk 13/60 done
+[2026-12-04 22:00:32] L ecdsa chunk 14/60: 10000,0,220.95,206.8 | alerts 140001 | host-wide ledger 2.58 GB | page cache 4.03 GB, available 6.07 GB
+[2026-12-04 22:00:32] progress 43% (35/81 units: networks of M and W, chunks of L) | elapsed 1h 12m | remaining ~0h 54m | expected finish 22:55 (04/12) | now: L ecdsa chunk 14/60 done
+[2026-12-04 22:01:32] L ecdsa chunk 15/60: 10000,0,204.44,204.6 | alerts 150001 | host-wide ledger 2.75 GB | page cache 4.23 GB, available 6.06 GB
+[2026-12-04 22:01:32] progress 44% (36/81 units: networks of M and W, chunks of L) | elapsed 1h 13m | remaining ~0h 53m | expected finish 22:55 (04/12) | now: L ecdsa chunk 15/60 done
+[2026-12-04 22:02:28] L ecdsa chunk 16/60: 10000,0,222.68,205.3 | alerts 160001 | host-wide ledger 2.93 GB | page cache 4.41 GB, available 6.05 GB
+[2026-12-04 22:02:28] progress 45% (37/81 units: networks of M and W, chunks of L) | elapsed 1h 14m | remaining ~0h 52m | expected finish 22:54 (04/12) | now: L ecdsa chunk 16/60 done
+[2026-12-04 22:03:24] L ecdsa chunk 17/60: 10000,0,221.44,206.5 | alerts 170001 | host-wide ledger 3.09 GB | page cache 4.60 GB, available 6.03 GB
+[2026-12-04 22:03:24] progress 46% (38/81 units: networks of M and W, chunks of L) | elapsed 1h 15m | remaining ~0h 50m | expected finish 22:54 (04/12) | now: L ecdsa chunk 17/60 done
+[2026-12-04 22:04:23] L ecdsa chunk 18/60: 10000,0,212.61,205.4 | alerts 180001 | host-wide ledger 3.27 GB | page cache 4.66 GB, available 6.05 GB
+[2026-12-04 22:04:23] progress 48% (39/81 units: networks of M and W, chunks of L) | elapsed 1h 16m | remaining ~0h 49m | expected finish 22:53 (04/12) | now: L ecdsa chunk 18/60 done
+[2026-12-04 22:05:21] L ecdsa chunk 19/60: 10000,0,213.46,204.3 | alerts 190001 | host-wide ledger 3.44 GB | page cache 4.70 GB, available 6.05 GB
+[2026-12-04 22:05:21] progress 49% (40/81 units: networks of M and W, chunks of L) | elapsed 1h 17m | remaining ~0h 48m | expected finish 22:53 (04/12) | now: L ecdsa chunk 19/60 done
+[2026-12-04 22:06:21] L ecdsa chunk 20/60: 10000,0,205.17,204.0 | alerts 200001 | host-wide ledger 3.60 GB | page cache 4.71 GB, available 6.05 GB
+[2026-12-04 22:06:21] progress 50% (41/81 units: networks of M and W, chunks of L) | elapsed 1h 18m | remaining ~0h 47m | expected finish 22:53 (04/12) | now: L ecdsa chunk 20/60 done
+[2026-12-04 22:07:16] L ecdsa chunk 21/60: 10000,0,225.10,202.5 | alerts 210001 | host-wide ledger 3.77 GB | page cache 4.73 GB, available 6.05 GB
+[2026-12-04 22:07:16] progress 51% (42/81 units: networks of M and W, chunks of L) | elapsed 1h 18m | remaining ~0h 45m | expected finish 22:53 (04/12) | now: L ecdsa chunk 21/60 done
+[2026-12-04 22:08:15] L ecdsa chunk 22/60: 10000,0,212.71,205.5 | alerts 220001 | host-wide ledger 3.95 GB | page cache 4.71 GB, available 6.06 GB
+[2026-12-04 22:08:15] progress 53% (43/81 units: networks of M and W, chunks of L) | elapsed 1h 19m | remaining ~0h 44m | expected finish 22:53 (04/12) | now: L ecdsa chunk 22/60 done
+[2026-12-04 22:09:15] L ecdsa chunk 23/60: 10000,0,203.96,205.3 | alerts 230001 | host-wide ledger 4.12 GB | page cache 4.75 GB, available 6.07 GB
+[2026-12-04 22:09:15] progress 54% (44/81 units: networks of M and W, chunks of L) | elapsed 1h 20m | remaining ~0h 43m | expected finish 22:52 (04/12) | now: L ecdsa chunk 23/60 done
+[2026-12-04 22:10:15] L ecdsa chunk 24/60: 10000,0,203.78,205.7 | alerts 240001 | host-wide ledger 4.29 GB | page cache 4.72 GB, available 6.07 GB
+[2026-12-04 22:10:15] progress 55% (45/81 units: networks of M and W, chunks of L) | elapsed 1h 21m | remaining ~0h 42m | expected finish 22:52 (04/12) | now: L ecdsa chunk 24/60 done
+[2026-12-04 22:11:13] L ecdsa chunk 25/60: 10000,0,213.10,205.1 | alerts 250001 | host-wide ledger 4.46 GB | page cache 4.74 GB, available 6.05 GB
+[2026-12-04 22:11:13] progress 56% (46/81 units: networks of M and W, chunks of L) | elapsed 1h 22m | remaining ~0h 41m | expected finish 22:52 (04/12) | now: L ecdsa chunk 25/60 done
+[2026-12-04 22:12:10] L ecdsa chunk 26/60: 10000,0,222.45,205.3 | alerts 260001 | host-wide ledger 4.63 GB | page cache 4.75 GB, available 6.06 GB
+[2026-12-04 22:12:10] progress 58% (47/81 units: networks of M and W, chunks of L) | elapsed 1h 23m | remaining ~0h 40m | expected finish 22:52 (04/12) | now: L ecdsa chunk 26/60 done
+[2026-12-04 22:13:20] L ecdsa chunk 27/60: 10000,0,169.42,245.1 | alerts 270001 | host-wide ledger 4.79 GB | page cache 4.73 GB, available 6.06 GB
+[2026-12-04 22:13:20] progress 59% (48/81 units: networks of M and W, chunks of L) | elapsed 1h 25m | remaining ~0h 39m | expected finish 22:52 (04/12) | now: L ecdsa chunk 27/60 done
+[2026-12-04 22:14:18] L ecdsa chunk 28/60: 10000,0,212.98,205.2 | alerts 280001 | host-wide ledger 4.96 GB | page cache 4.74 GB, available 6.05 GB
+[2026-12-04 22:14:18] progress 60% (49/81 units: networks of M and W, chunks of L) | elapsed 1h 26m | remaining ~0h 38m | expected finish 22:52 (04/12) | now: L ecdsa chunk 28/60 done
+[2026-12-04 22:15:25] L ecdsa chunk 29/60: 10000,0,181.51,255.9 | alerts 290001 | host-wide ledger 5.14 GB | page cache 4.72 GB, available 6.03 GB
+[2026-12-04 22:15:25] progress 61% (50/81 units: networks of M and W, chunks of L) | elapsed 1h 27m | remaining ~0h 37m | expected finish 22:52 (04/12) | now: L ecdsa chunk 29/60 done
+[2026-12-04 22:16:21] L ecdsa chunk 30/60: 10000,0,219.42,208.5 | alerts 300001 | host-wide ledger 5.31 GB | page cache 4.71 GB, available 6.02 GB
+[2026-12-04 22:16:21] progress 62% (51/81 units: networks of M and W, chunks of L) | elapsed 1h 28m | remaining ~0h 36m | expected finish 22:52 (04/12) | now: L ecdsa chunk 30/60 done
+[2026-12-04 22:17:22] L ecdsa chunk 31/60: 10000,0,203.34,226.2 | alerts 310001 | host-wide ledger 5.48 GB | page cache 4.74 GB, available 6.04 GB
+[2026-12-04 22:17:22] progress 64% (52/81 units: networks of M and W, chunks of L) | elapsed 1h 29m | remaining ~0h 35m | expected finish 22:52 (04/12) | now: L ecdsa chunk 31/60 done
+[2026-12-04 22:18:25] L ecdsa chunk 32/60: 10000,0,194.59,227.0 | alerts 320001 | host-wide ledger 5.65 GB | page cache 4.70 GB, available 6.00 GB
+[2026-12-04 22:18:25] progress 65% (53/81 units: networks of M and W, chunks of L) | elapsed 1h 30m | remaining ~0h 34m | expected finish 22:52 (04/12) | now: L ecdsa chunk 32/60 done
+[2026-12-04 22:19:26] L ecdsa chunk 33/60: 10000,0,199.46,231.2 | alerts 330001 | host-wide ledger 5.82 GB | page cache 4.68 GB, available 6.01 GB
+[2026-12-04 22:19:26] progress 66% (54/81 units: networks of M and W, chunks of L) | elapsed 1h 31m | remaining ~0h 33m | expected finish 22:52 (04/12) | now: L ecdsa chunk 33/60 done
+[2026-12-04 22:20:37] L ecdsa chunk 34/60: 10000,0,168.84,276.1 | alerts 340001 | host-wide ledger 5.99 GB | page cache 4.72 GB, available 6.03 GB
+[2026-12-04 22:20:37] progress 67% (55/81 units: networks of M and W, chunks of L) | elapsed 1h 32m | remaining ~0h 32m | expected finish 22:52 (04/12) | now: L ecdsa chunk 34/60 done
+[2026-12-04 22:21:46] L ecdsa chunk 35/60: 10000,0,174.17,257.4 | alerts 350001 | host-wide ledger 6.16 GB | page cache 4.71 GB, available 6.01 GB
+[2026-12-04 22:21:46] progress 69% (56/81 units: networks of M and W, chunks of L) | elapsed 1h 33m | remaining ~0h 31m | expected finish 22:53 (04/12) | now: L ecdsa chunk 35/60 done
+[2026-12-04 22:22:53] L ecdsa chunk 36/60: 10000,0,177.98,250.9 | alerts 360001 | host-wide ledger 6.33 GB | page cache 4.71 GB, available 6.03 GB
+[2026-12-04 22:22:53] progress 70% (57/81 units: networks of M and W, chunks of L) | elapsed 1h 34m | remaining ~0h 30m | expected finish 22:53 (04/12) | now: L ecdsa chunk 36/60 done
+[2026-12-04 22:24:00] L ecdsa chunk 37/60: 10000,0,182.30,244.2 | alerts 370001 | host-wide ledger 6.50 GB | page cache 4.71 GB, available 6.01 GB
+[2026-12-04 22:24:00] progress 71% (58/81 units: networks of M and W, chunks of L) | elapsed 1h 35m | remaining ~0h 29m | expected finish 22:53 (04/12) | now: L ecdsa chunk 37/60 done
+[2026-12-04 22:25:06] L ecdsa chunk 38/60: 10000,0,182.36,254.1 | alerts 380001 | host-wide ledger 6.61 GB | page cache 4.64 GB, available 6.00 GB
+[2026-12-04 22:25:06] progress 72% (59/81 units: networks of M and W, chunks of L) | elapsed 1h 36m | remaining ~0h 28m | expected finish 22:53 (04/12) | now: L ecdsa chunk 38/60 done
+[2026-12-04 22:26:10] L ecdsa chunk 39/60: 10000,0,189.29,244.7 | alerts 390001 | host-wide ledger 6.84 GB | page cache 4.70 GB, available 6.01 GB
+[2026-12-04 22:26:10] progress 74% (60/81 units: networks of M and W, chunks of L) | elapsed 1h 37m | remaining ~0h 27m | expected finish 22:53 (04/12) | now: L ecdsa chunk 39/60 done
+[2026-12-04 22:27:16] L ecdsa chunk 40/60: 10000,0,182.49,254.6 | alerts 400001 | host-wide ledger 7.01 GB | page cache 4.71 GB, available 6.00 GB
+[2026-12-04 22:27:16] progress 75% (61/81 units: networks of M and W, chunks of L) | elapsed 1h 38m | remaining ~0h 26m | expected finish 22:53 (04/12) | now: L ecdsa chunk 40/60 done
+[2026-12-04 22:28:21] L ecdsa chunk 41/60: 10000,0,188.56,245.5 | alerts 410001 | host-wide ledger 7.18 GB | page cache 4.72 GB, available 6.01 GB
+[2026-12-04 22:28:21] progress 76% (62/81 units: networks of M and W, chunks of L) | elapsed 1h 40m | remaining ~0h 25m | expected finish 22:53 (04/12) | now: L ecdsa chunk 41/60 done
+[2026-12-04 22:29:28] L ecdsa chunk 42/60: 10000,0,180.41,239.2 | alerts 420001 | host-wide ledger 7.35 GB | page cache 4.73 GB, available 6.04 GB
+[2026-12-04 22:29:28] progress 77% (63/81 units: networks of M and W, chunks of L) | elapsed 1h 41m | remaining ~0h 24m | expected finish 22:53 (04/12) | now: L ecdsa chunk 42/60 done
+[2026-12-04 22:30:30] L ecdsa chunk 43/60: 10000,0,194.81,237.3 | alerts 430001 | host-wide ledger 7.52 GB | page cache 4.75 GB, available 6.05 GB
+[2026-12-04 22:30:30] progress 79% (64/81 units: networks of M and W, chunks of L) | elapsed 1h 42m | remaining ~0h 23m | expected finish 22:53 (04/12) | now: L ecdsa chunk 43/60 done
+[2026-12-04 22:31:35] L ecdsa chunk 44/60: 10000,0,188.00,246.0 | alerts 440001 | host-wide ledger 7.69 GB | page cache 4.74 GB, available 6.05 GB
+[2026-12-04 22:31:35] progress 80% (65/81 units: networks of M and W, chunks of L) | elapsed 1h 43m | remaining ~0h 22m | expected finish 22:53 (04/12) | now: L ecdsa chunk 44/60 done
+[2026-12-04 22:32:41] L ecdsa chunk 45/60: 10000,0,182.17,254.7 | alerts 450001 | host-wide ledger 7.86 GB | page cache 4.75 GB, available 6.04 GB
+[2026-12-04 22:32:41] progress 81% (66/81 units: networks of M and W, chunks of L) | elapsed 1h 44m | remaining ~0h 21m | expected finish 22:53 (04/12) | now: L ecdsa chunk 45/60 done
+[2026-12-04 22:33:50] L ecdsa chunk 46/60: 10000,0,174.30,256.8 | alerts 460001 | host-wide ledger 8.03 GB | page cache 4.74 GB, available 6.05 GB
+[2026-12-04 22:33:50] progress 82% (67/81 units: networks of M and W, chunks of L) | elapsed 1h 45m | remaining ~0h 20m | expected finish 22:54 (04/12) | now: L ecdsa chunk 46/60 done
+[2026-12-04 22:34:51] L ecdsa chunk 47/60: 10000,0,201.47,218.5 | alerts 470001 | host-wide ledger 8.20 GB | page cache 4.75 GB, available 6.05 GB
+[2026-12-04 22:34:51] progress 83% (68/81 units: networks of M and W, chunks of L) | elapsed 1h 46m | remaining ~0h 19m | expected finish 22:54 (04/12) | now: L ecdsa chunk 47/60 done
+[2026-12-04 22:35:52] L ecdsa chunk 48/60: 10000,0,203.24,216.2 | alerts 480001 | host-wide ledger 8.37 GB | page cache 4.74 GB, available 6.05 GB
+[2026-12-04 22:35:52] progress 85% (69/81 units: networks of M and W, chunks of L) | elapsed 1h 47m | remaining ~0h 18m | expected finish 22:53 (04/12) | now: L ecdsa chunk 48/60 done
+[2026-12-04 22:36:50] L ecdsa chunk 49/60: 10000,0,211.64,216.7 | alerts 490001 | host-wide ledger 8.54 GB | page cache 4.68 GB, available 6.03 GB
+[2026-12-04 22:36:50] progress 86% (70/81 units: networks of M and W, chunks of L) | elapsed 1h 48m | remaining ~0h 17m | expected finish 22:53 (04/12) | now: L ecdsa chunk 49/60 done
+[2026-12-04 22:37:50] L ecdsa chunk 50/60: 10000,0,206.27,223.1 | alerts 500001 | host-wide ledger 8.71 GB | page cache 4.74 GB, available 6.04 GB
+[2026-12-04 22:37:50] progress 87% (71/81 units: networks of M and W, chunks of L) | elapsed 1h 49m | remaining ~0h 16m | expected finish 22:53 (04/12) | now: L ecdsa chunk 50/60 done
+[2026-12-04 22:38:50] L ecdsa chunk 51/60: 10000,0,206.63,222.2 | alerts 510001 | host-wide ledger 8.89 GB | page cache 4.75 GB, available 6.03 GB
+[2026-12-04 22:38:50] progress 88% (72/81 units: networks of M and W, chunks of L) | elapsed 1h 50m | remaining ~0h 14m | expected finish 22:53 (04/12) | now: L ecdsa chunk 51/60 done
+[2026-12-04 22:39:53] L ecdsa chunk 52/60: 10000,0,195.04,226.6 | alerts 520001 | host-wide ledger 9.06 GB | page cache 4.74 GB, available 6.03 GB
+[2026-12-04 22:39:53] progress 90% (73/81 units: networks of M and W, chunks of L) | elapsed 1h 51m | remaining ~0h 13m | expected finish 22:53 (04/12) | now: L ecdsa chunk 52/60 done
+[2026-12-04 22:41:02] L ecdsa chunk 53/60: 10000,0,174.44,266.7 | alerts 530001 | host-wide ledger 9.23 GB | page cache 4.74 GB, available 6.04 GB
+[2026-12-04 22:41:02] progress 91% (74/81 units: networks of M and W, chunks of L) | elapsed 1h 52m | remaining ~0h 12m | expected finish 22:53 (04/12) | now: L ecdsa chunk 53/60 done
+[2026-12-04 22:42:05] L ecdsa chunk 54/60: 10000,0,193.44,238.9 | alerts 540001 | host-wide ledger 9.39 GB | page cache 4.75 GB, available 6.04 GB
+[2026-12-04 22:42:05] progress 92% (75/81 units: networks of M and W, chunks of L) | elapsed 1h 53m | remaining ~0h 11m | expected finish 22:53 (04/12) | now: L ecdsa chunk 54/60 done
+[2026-12-04 22:43:14] L ecdsa chunk 55/60: 10000,0,173.00,249.0 | alerts 550001 | host-wide ledger 9.56 GB | page cache 4.69 GB, available 6.05 GB
+[2026-12-04 22:43:14] progress 93% (76/81 units: networks of M and W, chunks of L) | elapsed 1h 54m | remaining ~0h 10m | expected finish 22:53 (04/12) | now: L ecdsa chunk 55/60 done
+[2026-12-04 22:44:24] L ecdsa chunk 56/60: 10000,0,170.93,244.1 | alerts 560001 | host-wide ledger 9.73 GB | page cache 4.75 GB, available 6.05 GB
+[2026-12-04 22:44:24] progress 95% (77/81 units: networks of M and W, chunks of L) | elapsed 1h 56m | remaining ~0h 09m | expected finish 22:54 (04/12) | now: L ecdsa chunk 56/60 done
+[2026-12-04 22:45:32] L ecdsa chunk 57/60: 10000,0,174.78,246.3 | alerts 570001 | host-wide ledger 9.91 GB | page cache 4.74 GB, available 6.04 GB
+[2026-12-04 22:45:32] progress 96% (78/81 units: networks of M and W, chunks of L) | elapsed 1h 57m | remaining ~0h 08m | expected finish 22:54 (04/12) | now: L ecdsa chunk 57/60 done
+[2026-12-04 22:46:39] L ecdsa chunk 58/60: 10000,0,180.28,247.1 | alerts 580001 | host-wide ledger 10.08 GB | page cache 4.76 GB, available 6.04 GB
+[2026-12-04 22:46:39] progress 97% (79/81 units: networks of M and W, chunks of L) | elapsed 1h 58m | remaining ~0h 07m | expected finish 22:54 (04/12) | now: L ecdsa chunk 58/60 done
+[2026-12-04 22:47:52] L ecdsa chunk 59/60: 10000,0,162.93,286.9 | alerts 590001 | host-wide ledger 10.25 GB | page cache 4.75 GB, available 6.04 GB
+[2026-12-04 22:47:52] progress 98% (80/81 units: networks of M and W, chunks of L) | elapsed 1h 59m | remaining ~0h 06m | expected finish 22:54 (04/12) | now: L ecdsa chunk 59/60 done
+[2026-12-04 22:49:00] L ecdsa chunk 60/60: 10000,0,179.06,259.4 | alerts 600001 | host-wide ledger 10.41 GB | page cache 4.74 GB, available 6.05 GB
+[2026-12-04 22:49:00] progress 100% (81/81 units: networks of M and W, chunks of L) | elapsed 2h 00m | remaining ~0h 01m | expected finish 22:50 (04/12) | now: L ecdsa chunk 60/60 done
+[2026-12-04 22:49:00] L ecdsa: done in 3797 s (60/60 chunks)
+[2026-12-04 22:49:38] CA files and channel capability restored to the defaults
+[2026-12-04 22:49:38] summary rows: 92
+[2026-12-04 22:49:38] wrote summary_tables.txt

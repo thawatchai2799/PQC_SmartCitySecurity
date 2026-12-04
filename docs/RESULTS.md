@@ -159,6 +159,51 @@ The raw block files of the five per-block compression ledgers (339 MB, `A/<cond>
 repository; the Zenodo archive of release v1.2 holds them as
 `revision_full_20261120_213228_blockfiles.tar.zst`.
 
+## Many client identities, file-system compression, long runs with memory counters, 10 Mbit/s: `results/revision2_full_20261204_204817/`
+
+Produced by `scripts/revision2_run.sh full` (2 h 1 min; 13 fresh networks; no benchmark excluded; every
+genesis block held the default orderer setting; WSL 2 with 8 logical processors and the default memory
+allocation, 7.65 GiB, as in every earlier run). `summary.csv` holds one row per benchmark (`exp` M1: 2,000
+alerts at 20 clients signed by one client identity; M2: 2,000 more signed by 50 client identities in turn
+on the same network; W: the paired benchmarks with and without 10 ms and 10 Mbit/s between nodes, `net` =
+`none` or `wan10`; L: the 10,000-alert chunks of the long runs, with `start_unix` and `end_unix`).
+`summary_tables.txt` is the output of `revision2/summarize2.py`. The per-run files are in `raw.zip`.
+
+```bash
+cd results/revision2_full_20261204_204817 && unzip -q raw.zip && cd -
+python3 -I revision2/summarize2.py results/revision2_full_20261204_204817
+```
+
+| Result | Source in this directory | Produced by |
+| --- | --- | --- |
+| throughput with one and with 50 client identities | `summary.csv` (M1, M2), `M/<cond>/bench_{single,multi}.json` | `bench/bench_night.mjs`, `revision2/bench_multi.mjs` |
+| per-block compression of the one- and the 50-identity part, decompression time | `M/<cond>/blockcomp_{single,multi}.json`, certificates in `M/<cond>/certs_*` | `revision2/blockcomp.py`, `revision2/zstdtime.mjs` |
+| btrfs with compress=zstd:3 and compress-force=zstd:3, files copied and rewritten block by block | `M/<cond>/btrfs.txt` (compsize) | `scripts/revision2_run.sh`, `revision2/append_sync.py` |
+| TLS 1.3 groups accepted by every endpoint, chaincode link, node versions | `M/<cond>/kemprobe.json`, `M/<cond>/kem_versions.txt` | `revision2/kemprobe.mjs` |
+| negative controls on ML-DSA-87 with T5 (ML-DSA-65) and T5b (ML-DSA-44) | `M/mldsa87/negctl.json` | `revision2/negctl.mjs` |
+| 10 Mbit/s runs | `W/<cond>/rep*/bench_{none,wan10}.json`, `rtt.txt`, `netem.txt` | `scripts/revision2_run.sh` |
+| long runs: ledger after every chunk, memory and I/O counters every 5 s, docker stats | `L/<cond>/ledger_growth.csv`, `L/<cond>/memio.csv`, `L/<cond>/docker_stats.txt` | `scripts/revision2_run.sh` |
+
+Headline numbers:
+
+* 50 client identities: per-block zstd -3 alone removes 56.0% to 58.1% of a post-quantum transaction
+  (67.7% to 70.5% with one identity on the same networks); a dictionary of all 53 certificates that sign
+  (310 to 560 kB) removes 75.1% to 77.0%, as with one identity; a trained dictionary 61.9% to 65.9%.
+  Decompression with the dictionary: 115 to 233 µs per block in process.
+* btrfs: with compress=zstd:3 the post-quantum block files stay uncompressed (99.8% of their size copied,
+  100.6% to 101.0% rewritten block by block); with compress-force=zstd:3 they shrink by 45.6% to 56.1%.
+* TLS: peers, orderer and CA (Go 1.27) accept X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024,
+  not ML-KEM-768 or ML-KEM-1024 alone; the peer-to-chaincode link carries no TLS.
+* Negative controls on ML-DSA-87: 8 of 8 as expected (T5 and T5b marked ENDORSEMENT_POLICY_FAILURE).
+* 10 Mbit/s (3 networks each): ECDSA 178.3 -> 82.9, ML-DSA-87 73.3 -> 9.3 transactions per second
+  (geometric-mean ratios 0.47 and 0.13).
+* Long runs at 50 clients: ML-DSA-44 to 100,001 alerts held 161 to 182 transactions per second to
+  40,001 alerts, 141 to 145 between 50,001 and 70,001, then 155 to 168; ECDSA to 600,001 alerts (10.4 GB
+  host-wide) held a mean of 216 over the first 170,000 alerts and 186 above 6 GB. The page cache stopped
+  growing at 4.7 to 5.0 GiB in both runs; reads from disk stayed at most 3 KiB per alert.
+
+The raw block files of the five phase-M ledgers are not in the repository.
+
 ## Preliminary single runs: `results/preliminary/`
 
 The first ECDSA and ML-DSA-44 runs, made by hand before the driver existed; kept for traceability.

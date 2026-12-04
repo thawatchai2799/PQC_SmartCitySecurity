@@ -192,3 +192,36 @@ Settings: `A_CONDS`, `B_CONDS`, `B_ALERTS`, `B_CHUNK`, `C_CONDS`, `C_REPS`, `C_N
 Output: `~/pqc/results/revision_<mode>_<date>/` with `summary.csv`, `summary_tables.txt`,
 `progress.log`, `environment.txt`, `A/<cond>/`, `B/<cond>/`, `C/<cond>/rep*/` and `tools/` (the copies
 of the tools used); packed as `.tgz` (with and without the raw block files) and copied to `DL`.
+
+# Many client identities, file-system compression, long runs with memory counters, 10 Mbit/s: `scripts/revision2_run.sh`
+
+One file, run in three modes: `check` (preflight only; builds the `pqc-btrfs-helper:1` image with
+btrfs-progs and compsize; starts no network), `smoke` (every step once with small sizes, about 15 to 30
+minutes) and `full` (about 2 hours). It needs Docker with privileged containers (a loop-mounted btrfs
+volume) and the same tools and kernel modules as `scripts/revision_run.sh`. Run it with the memory
+allocation of the earlier runs (on WSL 2 the default, without a `memory=` line in `.wslconfig`).
+
+```bash
+cp scripts/revision2_run.sh ~/pqc/
+bash ~/pqc/revision2_run.sh check
+bash ~/pqc/revision2_run.sh smoke
+setsid nohup bash ~/pqc/revision2_run.sh full > ~/pqc/revision2_console.log 2>&1 &
+cat ~/pqc/revision2_status.txt         # progress, remaining time, expected finish
+touch ~/pqc/STOP_REVISION2             # stop after the current step
+```
+
+Phase M (one fresh network per condition): 2,000 alerts at 20 clients signed by User1; 50 client
+identities registered and enrolled at org1's CA with the condition's key type; 2,000 alerts signed by them
+in turn (`revision2/bench_multi.mjs`); both parts of the ledger compressed one block at a time
+(`revision2/blockcomp.py`); the block files written to btrfs with compress and compress-force, copied and
+rewritten block by block with fsync (`revision2/append_sync.py`); the TLS groups of every endpoint
+(`revision2/kemprobe.mjs`) and the chaincode link probed; on ML-DSA-87 the negative controls with T5 and T5b
+(`revision2/negctl.mjs`). Phase W: ECDSA and ML-DSA-87, three fresh networks each, the 20-client benchmark
+with and without 10 ms and 10 Mbit/s on every node's traffic to the other nodes. Phase L: ML-DSA-44 to
+100,000 and ECDSA to 600,000 alerts at 50 clients in chunks of 10,000, with `/proc/meminfo`, `/proc/vmstat`
+and `/proc/stat` logged every 5 s. Settings: `M_CONDS`, `M_N`, `NID`, `W_CONDS`, `W_REPS`, `W_N`, `W_DELAY`,
+`W_RATE`, `L_PLAN`, `L_CHUNK`, `HOURS`, `DL`.
+
+Output: `~/pqc/results/revision2_<mode>_<date>/` with `summary.csv`, `summary_tables.txt`, `progress.log`,
+`environment.txt`, `M/<cond>/`, `W/<cond>/rep*/`, `L/<cond>/` and `tools/`; packed as `.tgz` without the raw
+block files and copied to `DL`.

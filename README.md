@@ -40,6 +40,8 @@ order in every repetition.
 | `tools/blockcomp.py` | per-block compression of a block file: gzip, zstd, zstd with a certificate dictionary, trained dictionary |
 | `tools/summarize_revision.py` | summary tables of a `revision_*` results directory |
 | `tools/revision_stats.py`, `tools/revision_analysis.py`, `tools/city_cost.py` | paired statistics of the repeated runs, derived numbers of the revision run, city-level cost scenarios |
+| `scripts/revision2_run.sh` | fifth driver: 50 client identities, file-system compression, long runs with memory counters, 10 Mbit/s links, ML-KEM groups |
+| `revision2/` | the tools of `scripts/revision2_run.sh`: many-identity client, negative controls with T5 under ML-DSA-87, per-block compression with timing, btrfs rewrite, key-exchange probe, summary |
 | `tools/check_embedded.sh` | checks that the copies embedded in the drivers match the files here |
 | `setup/` | build the forks, prepare fabric-samples, install the workload |
 | `figures/make_figures.py` | figures as PDF and 600 dpi PNG |
@@ -47,6 +49,7 @@ order in every repetition.
 | `results/night_20261022_0144/` | ten repetitions of every condition (see `docs/RESULTS.md`) |
 | `results/tls_20261022_160659/` | TLS key exchange per condition, endpoint and client (see `docs/RESULTS.md`) |
 | `results/revision_full_20261120_213228/` | negative controls, node-to-node TLS, per-block compression, long runs, constrained network (see `docs/RESULTS.md`) |
+| `results/revision2_full_20261204_204817/` | many client identities, btrfs, long runs with memory counters, 10 Mbit/s, TLS groups (see `docs/RESULTS.md`) |
 | `results/preliminary/` | first single runs, kept for traceability |
 | `tools/summarize.py` | means, confidence intervals, byte composition, ledger growth, CPU per transaction |
 | `docs/` | setup, running, analysis, results and troubleshooting guides |
@@ -70,6 +73,10 @@ python3 figures/make_figures.py --night ~/pqc/results/night_YYYYMMDD_HHMM
 # 4. negative controls, TLS capture, per-block compression, long and constrained-network runs (about 2 h)
 cp scripts/revision_run.sh ~/pqc/
 bash ~/pqc/revision_run.sh check && setsid nohup bash ~/pqc/revision_run.sh full > ~/pqc/revision_console.log 2>&1 &
+
+# 5. 50 client identities, btrfs, long runs with memory counters, 10 Mbit/s, TLS groups (about 2 h)
+cp scripts/revision2_run.sh ~/pqc/
+bash ~/pqc/revision2_run.sh check && setsid nohup bash ~/pqc/revision2_run.sh full > ~/pqc/revision2_console.log 2>&1 &
 ```
 
 ## Releases
@@ -82,6 +89,11 @@ bash ~/pqc/revision_run.sh check && setsid nohup bash ~/pqc/revision_run.sh full
   repeated runs; city-level cost scenarios; Figures 2 and 5 with individual runs and the new Figure 4.
   The raw block files of the per-block compression ledgers (339 MB) are in the Zenodo archive of this
   release only.
+* v1.3: adds `scripts/revision2_run.sh`, `revision2/` and their results (`results/revision2_full_20261204_204817/`):
+  per-block compression with 50 client identities, block files on btrfs with transparent zstd, a repeated
+  ML-DSA-44 long run and an ECDSA run to 600,000 alerts with page-cache and I/O counters, the
+  constrained-network runs at 10 Mbit/s, negative controls with T5 under ML-DSA-87, the TLS groups accepted
+  by every node (including ML-KEM-1024) and the peer-to-chaincode link.
 
 ## Requirements
 
@@ -90,6 +102,7 @@ bash ~/pqc/revision_run.sh check && setsid nohup bash ~/pqc/revision_run.sh full
 * Node.js 24 with OpenSSL 3.5 or later (ML-DSA signing in the client)
 * Python 3.9+ (decoder: standard library only; figures: `matplotlib`, `pillow`; statistics: `numpy`, `scipy`)
 * `zstd` command-line tool (per-block compression), and the `nicolaka/netshoot` image for the packet capture and traffic shaping of `scripts/revision_run.sh`
+* for `scripts/revision2_run.sh`: Docker privileged containers and the `ubuntu:24.04` image (btrfs helper)
 * about 10 GB of free disk for images and ledgers
 
 ## Software used

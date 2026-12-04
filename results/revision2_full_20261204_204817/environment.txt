@@ -1,0 +1,47 @@
+== machine
+Linux LAPTOP-KUD3JIAM 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+8
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Swap:              2           0           2
+/dev/sdd       1007G   40G  916G   5% /
+Model name:                           11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz
+== wslconfig
+== vm settings
+swappiness 60
+dirty_ratio 20
+dirty_background_ratio 10
+vfs_cache_pressure 100
+== software
+v24.16.0
+openssl 3.5.6
+go version go1.27.0 linux/amd64
+*** Zstandard CLI (64-bit) v1.5.5, by Yann Collet ***
+fabric-gateway 1.12.0
+docker 29.5.3
+fabric e13a86cef main
+fabric-ca 60fa88a5 certificate-chain
+fabric-lib-go f420eda composite-mldsa
+pqc-btrfs-helper:1 3defcf6d843e 20 minutes ago
+hyperledger/fabric-ca:pqc fec7006bf38c 6 weeks ago
+hyperledger/fabric-orderer:pqc 2e2dba931b56 6 weeks ago
+hyperledger/fabric-peer:pqc 28b66dd8e482 6 weeks ago
+cityanchor_ccaas_image:latest 88de16c85f24 3 months ago
+nicolaka/netshoot:v0.13 a20c2531bf35 2 years ago
+peer:
+ Version: latest
+ Commit SHA: development build
+ Go version: go1.27.0
+== orderer batch settings
+  BatchTimeout: 2s
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+== netem mode: prio
+== btrfs: 1
+== clients
+b30739cf4451a406c496122a8b727e7976b7eaa9da69f725dfc056c2ef0248a6  /home/user1/pqc/results/revision2_full_20261204_204817/tools/bench_multi.mjs
+1431ee5fd622a651be9b0b898f3f0e3f738e0ba808a209b0ea1c22efb2292f6f  /home/user1/pqc/results/revision2_full_20261204_204817/tools/bench_night.mjs
+482eab9c4a731d2f5d2e58f67cfb36ed6cf1a9a0f2fe02b8ace818743053a42a  /home/user1/pqc/results/revision2_full_20261204_204817/tools/kemprobe.mjs
+dc24255fd05597647ab8dbd94f0d77c07c4724fa7dc9de187ffd3bd5f978b0cb  /home/user1/pqc/results/revision2_full_20261204_204817/tools/negctl.mjs
+fc0f490e99d542df98801f8aec526d8029a2badcc7c2d13e82edec1eee66c805  /home/user1/pqc/results/revision2_full_20261204_204817/tools/zstdtime.mjs
